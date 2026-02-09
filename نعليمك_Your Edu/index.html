@@ -1,0 +1,4408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعليمك - النظام التعليمي</title>
+    
+    <!-- الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* إعدادات عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            background-color: #fff;
+            width: 90%;
+            max-width: 1100px;
+            height: auto;
+            min-height: 650px;
+            display: flex;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* --- تأثيرات الانتقالات --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* --- القسم الأيسر (النموذج) --- */
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(95, 111, 70, 0.03) 0%, rgba(95, 111, 70, 0) 100%);
+            z-index: 0;
+        }
+
+        .form-header h1 {
+            color: #5f6f46;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            animation: slideInLeft 0.6s ease-out 0.2s both;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+            animation: slideInLeft 0.6s ease-out 0.3s both;
+        }
+
+        .input-group {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+            text-align: right;
+            animation: slideInLeft 0.6s ease-out 0.4s both;
+        }
+
+        .input-group label {
+            display: block;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-wrapper input:focus {
+            border-color: #5f6f46;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(95, 111, 70, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ccc;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input:focus + i {
+            color: #5f6f46;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .switch-form {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            margin-top: 20px;
+            animation: slideInLeft 0.6s ease-out 0.7s both;
+        }
+
+        .switch-form a {
+            color: #5f6f46;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        .switch-form a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: #5f6f46;
+            transition: width 0.3s;
+        }
+
+        .switch-form a:hover {
+            color: #4b5836;
+        }
+
+        .switch-form a:hover::after {
+            width: 100%;
+        }
+
+        .forgot-pass {
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+            margin-bottom: 30px;
+            animation: slideInLeft 0.6s ease-out 0.5s both;
+        }
+
+        .forgot-pass a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        .forgot-pass a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: #5f6f46;
+            transition: width 0.3s;
+        }
+
+        .forgot-pass a:hover {
+            color: #5f6f46;
+        }
+
+        .forgot-pass a:hover::after {
+            width: 100%;
+        }
+
+        .login-btn, .register-btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 16px;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+            animation: slideInLeft 0.6s ease-out 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover, .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(95, 111, 70, 0.3);
+        }
+
+        .login-btn:active, .register-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .login-btn::after, .register-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+        }
+
+        .login-btn:hover::after, .register-btn:hover::after {
+            animation: shimmer 1.5s infinite;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #777;
+            animation: slideInLeft 0.6s ease-out 0.8s both;
+        }
+
+        .footer-text a {
+            color: #5f6f46;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer-text a:hover {
+            color: #4b5836;
+            text-decoration: underline;
+        }
+
+        /* --- زر تسجيل الدخول عبر Google - تم التعديل بالكامل --- */
+        .google-login-container {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+            animation: slideInLeft 0.6s ease-out 0.7s both;
+        }
+
+        .google-login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .google-login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(95, 111, 70, 0.3);
+        }
+
+        .google-login-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .google-login-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+        }
+
+        .google-login-btn:hover::after {
+            animation: shimmer 1.5s infinite;
+        }
+
+        .google-logo {
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+        }
+
+        .google-logo svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideInLeft 0.6s ease-out 0.65s both;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background-color: #eee;
+        }
+
+        .divider-text {
+            padding: 0 15px;
+            color: #777;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- القسم الأيمن (الصورة) --- */
+        .image-section {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            animation: slideInRight 0.8s ease-out;
+            padding-bottom: 90px;
+        }
+
+        .image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .image-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .image-content h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .image-content .brand-name {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: block;
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .image-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 80%;
+            margin: 0 auto;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        /* --- صور طرق الدفع --- */
+        .payment-methods {
+            position: absolute;
+            bottom: 20px;
+            right: 0;
+            left: 0;
+            z-index: 2;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1s ease-out 1s both;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .payment-methods p {
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            opacity: 0.9;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .payment-img {
+            width: 50px;
+            height: 32px;
+            border-radius: 6px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .payment-img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-img img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        /* --- أنماط إعادة تعيين كلمة المرور --- */
+        .reset-password-container, .register-container {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background-color: #eee;
+            z-index: 1;
+            transition: all 0.5s;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+
+        .step-item.active .step-number {
+            background-color: #5f6f46;
+            color: #fff;
+            border-color: #5f6f46;
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(95, 111, 70, 0.3);
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .step-item.active .step-label {
+            color: #5f6f46;
+            font-weight: 600;
+            transform: translateY(2px);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .next-btn, .reset-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .next-btn:hover, .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(95, 111, 70, 0.3);
+        }
+
+        .next-btn:active, .reset-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .back-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #f5f5f5;
+            color: #666;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .back-btn:hover {
+            background-color: #e9e9e9;
+            border-color: #ddd;
+            transform: translateY(-2px);
+        }
+
+        /* --- أنماط لوحة التحكم --- */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #fff;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        .logo h1 {
+            color: #5f6f46;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        .menu li {
+            margin-bottom: 5px;
+            animation: fadeIn 0.6s ease-out both;
+        }
+
+        .menu li:nth-child(1) { animation-delay: 0.1s; }
+        .menu li:nth-child(2) { animation-delay: 0.2s; }
+        .menu li:nth-child(3) { animation-delay: 0.3s; }
+        .menu li:nth-child(4) { animation-delay: 0.4s; }
+        .menu li:nth-child(5) { animation-delay: 0.5s; }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu a i {
+            margin-left: 10px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .menu a span {
+            transition: all 0.3s;
+        }
+
+        .menu a:hover, .menu a.active {
+            background-color: rgba(95, 111, 70, 0.1);
+            color: #5f6f46;
+            transform: translateX(-5px);
+        }
+
+        .menu a:hover i, .menu a.active i {
+            transform: scale(1.1);
+            color: #5f6f46;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background-color: #5f6f46;
+            transform: translateX(10px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .menu a.active::after {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .footer-menu {
+            padding: 0 15px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            animation: fadeIn 0.6s ease-out 0.6s both;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #e74c3c;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: right;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .logout-btn i {
+            margin-left: 10px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+            transform: translateX(-5px);
+        }
+
+        .logout-btn:hover i {
+            transform: scale(1.1);
+        }
+
+        .main-content {
+            margin-right: 250px;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .header h1 {
+            color: #5f6f46;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: rgba(95, 111, 70, 0.05);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .user-info:hover {
+            background: rgba(95, 111, 70, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .user-info i {
+            background-color: #5f6f46;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .user-info:hover i {
+            transform: scale(1.1);
+        }
+
+        /* --- البطاقات الإحصائية المحدثة --- */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 120px;
+            height: 120px;
+            background: rgba(95, 111, 70, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+            transition: all 0.5s;
+        }
+
+        .card:hover::before {
+            transform: scale(1.2);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(95, 111, 70, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+            transition: all 0.5s;
+        }
+
+        .card:hover::after {
+            transform: scale(1.2);
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .card:hover h3 {
+            color: #5f6f46;
+        }
+
+        .card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #5f6f46;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .card:hover .number {
+            transform: scale(1.05);
+        }
+
+        /* --- أزرار الإضافة المحدثة --- */
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out 0.5s both;
+        }
+
+        .action-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border-color: rgba(95, 111, 70, 0.2);
+        }
+
+        .action-card:active {
+            transform: translateY(-2px) scale(1);
+        }
+
+        .action-card::before {
+            content: "";
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 100px;
+            height: 100px;
+            background: rgba(95, 111, 70, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+            transition: all 0.5s;
+        }
+
+        .action-card:hover::before {
+            transform: scale(1.5);
+        }
+
+        .action-card::after {
+            content: "";
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(95, 111, 70, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+            transition: all 0.5s;
+        }
+
+        .action-card:hover::after {
+            transform: scale(1.5);
+        }
+
+        .action-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .action-card:hover .action-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(95, 111, 70, 0.3);
+        }
+
+        .action-icon i {
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .action-card:hover .action-icon i {
+            transform: scale(1.1);
+        }
+
+        .action-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #5f6f46;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .action-card:hover .action-text {
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn i {
+            margin-left: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(95, 111, 70, 0.3);
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(-3px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(95, 111, 70, 0.2);
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out 0.6s both;
+            transition: all 0.3s;
+        }
+
+        .table-container:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(95, 111, 70, 0.02);
+        }
+
+        .table-header h3 {
+            color: #5f6f46;
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        th {
+            background-color: rgba(95, 111, 70, 0.05);
+            color: #5f6f46;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: #5f6f46;
+            transition: width 0.3s;
+        }
+
+        tr:hover th::after {
+            width: 100%;
+        }
+
+        tr:hover td {
+            background-color: rgba(95, 111, 70, 0.02);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr {
+            transition: all 0.3s;
+        }
+
+        tr:hover {
+            transform: translateX(-5px);
+        }
+
+        .empty-table {
+            padding: 40px;
+            text-align: center;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+        }
+
+        /* --- زر الإغلاق في النوافذ المنبثقة - تم التعديل --- */
+        .close-modal {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            animation: fadeIn 0.5s ease-out 0.2s both;
+        }
+
+        .form-group {
+            animation: fadeIn 0.5s ease-out both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+
+        /* --- زر الإلغاء في النماذج - تم التعديل --- */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            animation: fadeIn 0.5s ease-out 0.3s both;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+            border: 1px solid #ddd;
+            font-weight: 600;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .success-modal {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #5f6f46;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+        }
+
+        .success-modal h2 {
+            color: #5f6f46;
+            margin-bottom: 15px;
+            font-size: 26px;
+            animation: fadeIn 0.5s ease-out 0.5s both;
+        }
+
+        .success-modal p {
+            color: #666;
+            margin-bottom: 25px;
+            animation: fadeIn 0.5s ease-out 0.7s both;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+
+        .notification .close-notification {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .notification .close-notification:hover {
+            transform: scale(1.1);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* تأثيرات دخول العناصر */
+        .element-animation {
+            animation: fadeIn 0.6s ease-out both;
+        }
+
+        /* --- أنماط صفحة اختيار الخطة --- */
+        .plan-selection-container {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .platform-name {
+            color: #5f6f46;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .platform-name span {
+            color: #7a8f5a;
+            font-weight: 400;
+        }
+
+        .user-welcome {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #5f6f46;
+            font-weight: 600;
+        }
+
+        .user-welcome i {
+            background-color: #5f6f46;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .plan-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.6s ease-out both;
+        }
+
+        .plan-card:nth-child(1) { animation-delay: 0.1s; }
+        .plan-card:nth-child(2) { animation-delay: 0.2s; }
+        .plan-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .plan-card.featured {
+            border-color: #5f6f46;
+            transform: scale(1.03);
+        }
+
+        .plan-card.featured:hover {
+            transform: scale(1.03) translateY(-10px);
+        }
+
+        .plan-card.featured::before {
+            content: "الأكثر شعبية";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .plan-header-card {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .plan-name {
+            color: #5f6f46;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            color: #333;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .plan-price span {
+            font-size: 16px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .plan-features {
+            flex: 1;
+            margin-bottom: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .feature-item i {
+            margin-left: 10px;
+            margin-top: 3px;
+            color: #5f6f46;
+            font-size: 14px;
+        }
+
+        .feature-item.available i {
+            color: #27ae60;
+        }
+
+        .feature-item.not-available i {
+            color: #e74c3c;
+        }
+
+        .feature-item.not-available {
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .plan-footer {
+            text-align: center;
+        }
+
+        .select-plan-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #5f6f46 0%, #7a8f5a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .select-plan-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(95, 111, 70, 0.3);
+        }
+
+        .payment-section-plan {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+
+        .payment-section-plan p {
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .payment-icons-plan {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-img-plan {
+            width: 45px;
+            height: 29px;
+            border-radius: 6px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+        }
+
+        .payment-img-plan img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* --- أنماط صفحة الدفع --- */
+        .payment-container {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .payment-form {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .payment-summary {
+            background: rgba(95, 111, 70, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-out 0.2s both;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(95, 111, 70, 0.1);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-item.total {
+            font-weight: 700;
+            color: #5f6f46;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* التجاوب مع الجوال - تم التحسين */
+        @media (max-width: 1024px) {
+            .main-container {
+                width: 95%;
+                max-width: 900px;
+            }
+            
+            .image-content h2 {
+                font-size: 2.8rem;
+            }
+            
+            .payment-img {
+                width: 45px;
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column-reverse;
+                height: auto;
+                min-height: auto;
+                width: 95%;
+                margin: 20px 0;
+            }
+            
+            .image-section {
+                height: 250px;
+                padding-bottom: 80px;
+            }
+
+            .form-section {
+                padding: 30px 20px;
+            }
+            
+            .image-content h2 {
+                font-size: 2rem;
+            }
+            
+            .image-content p {
+                font-size: 0.9rem;
+                max-width: 90%;
+            }
+
+            .payment-methods {
+                padding: 12px 15px;
+                bottom: 15px;
+            }
+            
+            .payment-icons {
+                gap: 8px;
+            }
+            
+            .payment-img {
+                width: 40px;
+                height: 26px;
+            }
+            
+            .payment-methods p {
+                font-size: 0.8rem;
+                margin-bottom: 8px;
+            }
+
+            .sidebar {
+                width: 70px;
+                overflow: visible;
+            }
+            
+            .logo h1, .logo p, .menu span, .logout-btn span {
+                display: none;
+            }
+            
+            .menu a {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .menu a i {
+                margin-left: 0;
+                font-size: 20px;
+            }
+            
+            .logout-btn {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .logout-btn i {
+                margin-left: 0;
+                font-size: 20px;
+            }
+            
+            .main-content {
+                margin-right: 70px;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10px;
+            }
+
+            .notification {
+                width: 90%;
+                left: 5%;
+                transform: translateX(0) translateY(-100px);
+            }
+            
+            .notification.show {
+                transform: translateX(0) translateY(0);
+            }
+            
+            .google-login-btn {
+                padding: 14px;
+                font-size: 1rem;
+            }
+            
+            .google-logo {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn-cancel {
+                order: 2;
+            }
+            
+            .btn-primary {
+                order: 1;
+            }
+            
+            .plan-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .plans-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .plan-card.featured {
+                transform: scale(1);
+            }
+            
+            .plan-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                width: 100%;
+                border-radius: 0;
+                margin: 0;
+                min-height: 100vh;
+            }
+            
+            .image-section {
+                height: 200px;
+                padding-bottom: 70px;
+            }
+            
+            .image-content h2 {
+                font-size: 1.7rem;
+            }
+            
+            .image-content .brand-name {
+                font-size: 1.2rem;
+            }
+            
+            .image-content p {
+                font-size: 0.8rem;
+            }
+            
+            .form-header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-header p {
+                font-size: 1rem;
+            }
+            
+            .payment-icons {
+                gap: 6px;
+            }
+            
+            .payment-img {
+                width: 35px;
+                height: 23px;
+            }
+            
+            .payment-methods p {
+                font-size: 0.75rem;
+            }
+            
+            .input-group label {
+                font-size: 0.85rem;
+            }
+            
+            .input-wrapper input {
+                padding: 12px 40px 12px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .login-btn, .register-btn, .next-btn, .reset-btn, .google-login-btn {
+                padding: 14px;
+                font-size: 1rem;
+            }
+            
+            .footer-text {
+                font-size: 0.8rem;
+            }
+            
+            .close-modal {
+                width: 36px;
+                height: 36px;
+                font-size: 22px;
+            }
+            
+            .payment-img-plan {
+                width: 40px;
+                height: 25px;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #5f6f46;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5836;
+        }
+
+        /* تأثيرات خاصة */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div class="main-container" id="loginPage">
+        <div class="image-section">
+            <div class="image-content">
+                <h2>منصة تعليمك</h2>
+                <span class="brand-name">your edu</span>
+                <p>منصتك الذكية لإدارة جهتك التعليمية بسهولة وأمان.</p>
+            </div>
+            
+            <!-- صور طرق الدفع -->
+            <div class="payment-methods">
+                <p>طرق الدفع المتاحة</p>
+                <div class="payment-icons">
+                    <div class="payment-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1200px-Mastercard-logo.svg.png" alt="img 1">
+                    </div>
+                    <div class="payment-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/1200px-Visa.svg.png" alt="img 2">
+                    </div>
+                    <div class="payment-img">
+                        <img src="Mada.png" alt="img 3">
+                    </div>
+                    <div class="payment-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png" alt="img 4">
+                    </div>
+                    <div class="payment-img">
+                        <img src="Apple Pay.png" alt="img 5">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <!-- نموذج تسجيل الدخول -->
+            <div class="login-form-container" id="loginFormContainer">
+                <div class="form-header">
+                    <h1>مرحبًا بـــك</h1>
+                    <p>سجل دخولك للوصول إلى حسابك</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email">البريد الإلكتروني*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">كلمة السر*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="*************" required>
+                        </div>
+                    </div>
+
+                    <div class="forgot-pass">
+                        <a id="forgotPasswordLink">نسيت كلمة السر؟</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">تسجيل دخول</button>
+
+                    <!-- فاصل بين طرق التسجيل -->
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">أو</div>
+                        <div class="divider-line"></div>
+                    </div>
+
+                    <!-- زر تسجيل الدخول عبر Google - تم التعديل -->
+                    <div class="google-login-container">
+                        <button type="button" class="google-login-btn" id="googleLoginBtn">
+                            <div class="google-logo">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                                    <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
+                                    <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
+                                    <path fill="#FBBC05" d="M11.69 28.18c-.63-1.89-.99-3.91-.99-5.96s.36-4.07.99-5.96V10.56H4.34C2.3 14.45 1 18.9 1 23.64s1.3 9.19 3.34 13.08l7.35-5.7z"/>
+                                    <path fill="#EA4335" d="M24 10.14c3.24 0 6.15 1.11 8.44 3.29l6.31-6.31C34.92 3.57 29.94 1 24 1 15.4 1 7.96 5.93 4.34 10.56l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
+                                    <path fill="none" d="M1 1h46v46H1z"/>
+                                </svg>
+                            </div>
+                            <span>تسجيل الدخول باستخدام Google</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="switch-form">
+                    <p>ليس لديك حساب؟ <a id="switchToRegister">إنشاء حساب جديد</a></p>
+                </div>
+
+                <div class="footer-text">
+                    تواجه مشكلة في الدخول؟
+                    <a href="https://wa.me/966544957118" target="_blank">تواصل معنا</a>
+                </div>
+            </div>
+
+            <!-- نموذج إنشاء حساب جديد -->
+            <div class="register-container" id="registerContainer">
+                <div class="form-header">
+                    <h1>إنشاء حساب جديد</h1>
+                    <p>انضم إلينا واستفد من خدماتنا</p>
+                </div>
+
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label for="fullName">الاسم الكامل*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="fullName" placeholder="أدخل اسمك الكامل..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerEmail">البريد الإلكتروني*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="registerEmail" placeholder="أدخل بريدك الإلكتروني..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerPassword">كلمة السر*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="registerPassword" placeholder="*************" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirmPassword">تأكيد كلمة السر*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="confirmPassword" placeholder="تأكيد كلمة السر..." required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="register-btn">إنشاء حساب</button>
+                </form>
+
+                <div class="switch-form">
+                    <p>لديك حساب بالفعل؟ <a id="switchToLogin">تسجيل دخول</a></p>
+                </div>
+
+                <div class="footer-text">
+                    بالإنشاء حساب، أنت توافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a>
+                </div>
+            </div>
+
+            <!-- نموذج إعادة تعيين كلمة المرور -->
+            <div class="reset-password-container" id="resetPasswordContainer">
+                <div class="form-header">
+                    <h1>إعادة تعيين كلمة المرور</h1>
+                    <p>اتبع الخطوات لاستعادة حسابك</p>
+                </div>
+
+                <!-- مؤشر الخطوات -->
+                <div class="step-indicator">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">البريد الإلكتروني</div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">كلمة المرور</div>
+                    </div>
+                </div>
+
+                <!-- الخطوة 1: إدخال البريد الإلكتروني -->
+                <div class="step active" id="step1">
+                    <form id="emailForm">
+                        <div class="input-group">
+                            <label for="resetEmail">البريد الإلكتروني*</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" id="resetEmail" placeholder="أدخل بريدك الإلكتروني..." required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="next-btn">التالي</button>
+                        <button type="button" class="back-btn" id="cancelResetPassword">إلغاء</button>
+                    </form>
+                </div>
+
+                <!-- الخطوة 2: إدخال كلمة المرور الجديدة -->
+                <div class="step" id="step2">
+                    <form id="changePasswordForm">
+                        <div class="input-group">
+                            <label for="newPassword">كلمة المرور الجديدة*</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="confirmNewPassword">تأكيد كلمة المرور*</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="confirmNewPassword" placeholder="تأكيد كلمة المرور الجديدة" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="reset-btn">تعيين كلمة المرور</button>
+                        <button type="button" class="back-btn back-step" data-step="1">رجوع</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- صفحة اختيار خطة الاشتراك -->
+            <div class="plan-selection-container" id="planSelectionContainer">
+                <div class="plan-header">
+                    <div class="platform-name">منصة تعليمك <span>your edu</span></div>
+                    <div class="user-welcome">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="currentUserPlan">أهلاً بك</span>
+                    </div>
+                </div>
+
+                <!-- مؤشر الخطوات -->
+                <div class="step-indicator">
+                    <div class="step-item completed" data-step="1">
+                        <div class="step-number"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-label">تسجيل الدخول</div>
+                    </div>
+                    <div class="step-item active" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">اختيار الخطة</div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">الدفع</div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">بدء الاستخدام</div>
+                    </div>
+                </div>
+
+                <div class="form-header">
+                    <h1>اختيار خطة الاشتراك</h1>
+                    <p>اختر الخطة المناسبة لمؤسستك التعليمية</p>
+                </div>
+
+                <div class="plans-container">
+                    <!-- الخطة الاقتصادية -->
+                    <div class="plan-card">
+                        <div class="plan-header-card">
+                            <div class="plan-name">الخطة الاقتصادية</div>
+                            <div class="plan-price">250 ريال <span>/ شهرياً</span></div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة 100 طالب</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة 10 معلمين</span>
+                            </div>
+                            <div class="feature-item not-available">
+                                <i class="fa-solid fa-times"></i>
+                                <span>لا يتوفر نظام تحضير</span>
+                            </div>
+                            <div class="feature-item not-available">
+                                <i class="fa-solid fa-times"></i>
+                                <span>لا يمكن استخدام أنظمة التصدير المتقدمة PDF</span>
+                            </div>
+                            <div class="feature-item not-available">
+                                <i class="fa-solid fa-times"></i>
+                                <span>لا يمكن اضافة أي موظفون آخرون</span>
+                            </div>
+                        </div>
+                        <div class="plan-footer">
+                            <button class="select-plan-btn" data-plan="اقتصادية">اختيار الخطة</button>
+                        </div>
+                    </div>
+
+                    <!-- الخطة القياسية -->
+                    <div class="plan-card featured">
+                        <div class="plan-header-card">
+                            <div class="plan-name">الخطة القياسية</div>
+                            <div class="plan-price">500 ريال <span>/ شهرياً</span></div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة 250 طالب</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>اضافة 25 معلم</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة حسابات للطلاب لحل الواجبات والاطلاع على الجدول</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>نظام تحضير لا يحتوي على البصمة</span>
+                            </div>
+                        </div>
+                        <div class="plan-footer">
+                            <button class="select-plan-btn" data-plan="قياسية">اختيار الخطة</button>
+                        </div>
+                    </div>
+
+                    <!-- الخطة غير المحدودة -->
+                    <div class="plan-card">
+                        <div class="plan-header-card">
+                            <div class="plan-name">الخطة غير المحدودة</div>
+                            <div class="plan-price">1000 ريال <span>/ شهرياً</span></div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة عدد لا محدود من الطلاب</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة عدد لا محدود من المعلمين والمشرفين</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>امكانية اضافة عدد لا محدود من الموظفين الجانبيين</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>انشاء عدد لا محدود من حسابات الطلاب والمعلمين والمشرفين</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>حسابات لحل الواجبات</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>حسابات للجدول الدراسي</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>حسابات لرصد الدرجات</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>تصدير ذكي جداً لبيانات الطلاب على هيئة ملفات PDF دقيقة</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>نظام تحضير ذكي جداً يعمل بالبصمة</span>
+                            </div>
+                            <div class="feature-item available">
+                                <i class="fa-solid fa-check"></i>
+                                <span>دعم فني 24/7</span>
+                            </div>
+                        </div>
+                        <div class="plan-footer">
+                            <button class="select-plan-btn" data-plan="غير محدودة">اختيار الخطة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-section-plan">
+                    <p>طرق الدفع المتاحة</p>
+                    <div class="payment-icons-plan">
+                        <div class="payment-img-plan">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1200px-Mastercard-logo.svg.png" alt="Mastercard">
+                        </div>
+                        <div class="payment-img-plan">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/1200px-Visa.svg.png" alt="Visa">
+                        </div>
+                        <div class="payment-img-plan">
+                            <img src="Mada.png" alt="Mada">
+                        </div>
+                        <div class="payment-img-plan">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png" alt="PayPal">
+                        </div>
+                        <div class="payment-img-plan">
+                            <img src="Apple Pay.png" alt="Apple Pay">
+                        </div>
+                    </div>
+                    <div class="copyright">منصة تعليمك جميع الحقوق محفوظة</div>
+                </div>
+            </div>
+
+            <!-- صفحة الدفع -->
+            <div class="payment-container" id="paymentContainer">
+                <div class="form-header">
+                    <h1>إتمام عملية الدفع</h1>
+                    <p>أكمل عملية الدفع لتفعيل اشتراكك</p>
+                </div>
+
+                <!-- مؤشر الخطوات -->
+                <div class="step-indicator">
+                    <div class="step-item completed" data-step="1">
+                        <div class="step-number"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-label">تسجيل الدخول</div>
+                    </div>
+                    <div class="step-item completed" data-step="2">
+                        <div class="step-number"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-label">اختيار الخطة</div>
+                    </div>
+                    <div class="step-item active" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">الدفع</div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">بدء الاستخدام</div>
+                    </div>
+                </div>
+
+                <div class="payment-form">
+                    <div class="payment-summary">
+                        <h3 style="color: #5f6f46; margin-bottom: 15px;">ملخص الطلب</h3>
+                        <div class="summary-item">
+                            <span>الخطة المختارة:</span>
+                            <span id="selectedPlanName">الخطة القياسية</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>مدة الاشتراك:</span>
+                            <span>شهري</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>المبلغ الإجمالي:</span>
+                            <span id="selectedPlanPrice">500 ريال</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cardName">اسم صاحب البطاقة*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="cardName" placeholder="أدخل اسم صاحب البطاقة" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cardNumber">رقم البطاقة*</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required maxlength="19">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <div class="input-group">
+                                <label for="expiryDate">تاريخ الانتهاء*</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-calendar"></i>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" required maxlength="5">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="input-group">
+                                <label for="cvv">رمز الحماية (CVV)*</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="cvv" placeholder="123" required maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-section-plan" style="margin-top: 20px;">
+                        <p>طرق الدفع المتاحة</p>
+                        <div class="payment-icons-plan">
+                            <div class="payment-img-plan">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1200px-Mastercard-logo.svg.png" alt="Mastercard">
+                            </div>
+                            <div class="payment-img-plan">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/1200px-Visa.svg.png" alt="Visa">
+                            </div>
+                            <div class="payment-img-plan">
+                                <img src="Mada.png" alt="Mada">
+                            </div>
+                            <div class="payment-img-plan">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png" alt="PayPal">
+                            </div>
+                            <div class="payment-img-plan">
+                                <img src="Apple Pay.png" alt="Apple Pay">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="completePaymentBtn">إتمام عملية الدفع</button>
+                    <button type="button" class="back-btn" id="backToPlansBtn">الرجوع لاختيار الخطة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="dashboard" id="dashboard">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>تعليمك</h1>
+                <p>your edu</p>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="#" class="menu-link active" data-section="home"><i class="fas fa-home"></i> <span>الرئيسية</span></a></li>
+                <li><a href="#" class="menu-link" data-section="students"><i class="fas fa-user-graduate"></i> <span>الطلاب</span></a></li>
+                <li><a href="#" class="menu-link" data-section="guardians"><i class="fas fa-users"></i> <span>أولياء الأمور</span></a></li>
+                <li><a href="#" class="menu-link" data-section="cashiers"><i class="fas fa-cash-register"></i> <span>الكاشير</span></a></li>
+                <li><a href="#" class="menu-link" data-section="users"><i class="fas fa-user-cog"></i> <span>المستخدمين</span></a></li>
+            </ul>
+            
+            <div class="footer-menu">
+                <ul class="menu">
+                    <li><a href="#" id="technicalSupportDashboardLink"><i class="fas fa-headset"></i> <span>الدعم الفني</span></a></li>
+                </ul>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> <span>تسجيل خروج</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <!-- قسم الرئيسية -->
+            <div class="content-section active" id="home-section">
+                <div class="header">
+                    <div>
+                        <h1>المنصة الذكية</h1>
+                        <p>SmartWallet</p>
+                    </div>
+                    <div class="user-info">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background-color: #5f6f46; display: flex; align-items: center; justify-content: center; color: white; margin-left: 10px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="currentUserName">مدير النظام</span>
+                    </div>
+                </div>
+                
+                <!-- البطاقات الإحصائية -->
+                <div class="stats-cards">
+                    <div class="card">
+                        <h3>إجمالي الطلاب</h3>
+                        <div class="number" id="studentCount">0 طالب</div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>إجمالي أولياء الأمور</h3>
+                        <div class="number" id="guardianCount">0 ولي أمر</div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>إجمالي الكاشير</h3>
+                        <div class="number" id="cashierCount">0 كاشير</div>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإضافة -->
+                <div class="actions">
+                    <div class="action-card" id="addStudentAction">
+                        <div class="action-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="action-text">إضافة طالب جديد</div>
+                    </div>
+                    
+                    <div class="action-card" id="addCashierAction">
+                        <div class="action-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="action-text">إضافة كاشير جديد</div>
+                    </div>
+                </div>
+                
+                <!-- جدول الطلاب -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>آخر الطلاب المسجلين</h3>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>المرحلة الدراسية</th>
+                                <th>ولي الأمر</th>
+                                <th>الصف</th>
+                                <th>الرصيد</th>
+                                <th>البريد الإلكتروني</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable">
+                            <tr class="empty-table">
+                                <td colspan="6">لا توجد بيانات للعرض</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم الطلاب -->
+            <div class="content-section" id="students-section">
+                <div class="header">
+                    <div>
+                        <h1>إدارة الطلاب</h1>
+                        <p>عرض وإدارة جميع الطلاب في النظام</p>
+                    </div>
+                    <div class="user-info">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background-color: #5f6f46; display: flex; align-items: center; justify-content: center; color: white; margin-left: 10px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="currentUserName2">مدير النظام</span>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإجراءات -->
+                <div class="actions">
+                    <button class="btn btn-primary" id="addStudentFromStudentsBtn">
+                        <i class="fas fa-plus"></i> إضافة طالب جديد
+                    </button>
+                </div>
+                
+                <!-- جدول الطلاب -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>قائمة الطلاب</h3>
+                        <div>
+                            <input type="text" id="studentSearch" placeholder="بحث عن طالب..." style="padding: 8px 12px; border: 1px solid #eee; border-radius: 4px; width: 250px;">
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>المرحلة الدراسية</th>
+                                <th>الصف</th>
+                                <th>ولي الأمر</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الرصيد</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsManagementTable">
+                            <!-- سيتم ملؤها بالبيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم أولياء الأمور -->
+            <div class="content-section" id="guardians-section">
+                <div class="header">
+                    <div>
+                        <h1>إدارة أولياء الأمور</h1>
+                        <p>عرض وإدارة جميع أولياء الأمور في النظام</p>
+                    </div>
+                    <div class="user-info">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background-color: #5f6f46; display: flex; align-items: center; justify-content: center; color: white; margin-left: 10px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="currentUserName3">مدير النظام</span>
+                    </div>
+                </div>
+                
+                <!-- جدول أولياء الأمور -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>قائمة أولياء الأمور</h3>
+                        <div>
+                            <input type="text" id="guardianSearch" placeholder="بحث عن ولي أمر..." style="padding: 8px 12px; border: 1px solid #eee; border-radius: 4px; width: 250px;">
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم ولي الأمر</th>
+                                <th>إجمالي الرصيد</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guardiansTable">
+                            <!-- سيتم ملؤها بالبيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم الكاشير -->
+            <div class="content-section" id="cashiers-section">
+                <div class="header">
+                    <div>
+                        <h1>الكاشير</h1>
+                        <p>إدارة الكاشير في النظام</p>
+                    </div>
+                    <div class="user-info">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background-color: #5f6f46; display: flex; align-items: center; justify-content: center; color: white; margin-left: 10px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="currentUserName4">مدير النظام</span>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإجراءات -->
+                <div class="actions">
+                    <button class="btn btn-primary" id="addCashierFromCashiersBtn">
+                        <i class="fas fa-plus"></i> إضافة كاشير جديد
+                    </button>
+                </div>
+                
+                <!-- شريط البحث -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>البحث</h3>
+                        <div>
+                            <input type="text" id="cashierSearch" placeholder="ابحث عن كاشير..." style="padding: 8px 12px; border: 1px solid #eee; border-radius: 4px; width: 250px;">
+                        </div>
+                    </div>
+                    
+                    <!-- جدول الكاشير -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الكاشير</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>المرحلة الدراسية</th>
+                                <th>الجنس</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cashiersTable">
+                            <!-- سيتم ملؤها بالبيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم المستخدمين -->
+            <div class="content-section" id="users-section">
+                <div class="header">
+                    <div>
+                        <h1>المستخدمين</h1>
+                        <p>إدارة المستخدمين في النظام</p>
+                    </div>
+                    <div class="user-info">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background-color: #5f6f46; display: flex; align-items: center; justify-content: center; color: white; margin-left: 10px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="currentUserName5">مدير النظام</span>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإجراءات -->
+                <div class="actions">
+                    <button class="btn btn-primary" id="addUserBtn">
+                        <i class="fas fa-plus"></i> إضافة مستخدم جديد
+                    </button>
+                </div>
+                
+                <!-- جدول المستخدمين -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>قائمة المستخدمين</h3>
+                        <div>
+                            <input type="text" id="userSearch" placeholder="بحث عن مستخدم..." style="padding: 8px 12px; border: 1px solid #eee; border-radius: 4px; width: 250px;">
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>المنصب</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- سيتم ملؤها بالبيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة إضافة طالب -->
+    <div class="modal" id="addStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة طالب جديد</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addStudentForm">
+                    <div class="form-group">
+                        <h3 style="color: #5f6f46; margin-bottom: 15px;">بيانات الطالب</h3>
+                        <div class="form-row">
+                            <div>
+                                <label for="firstName" class="required-field">الاسم الأول</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div>
+                                <label for="secondName" class="required-field">اسم الأب</label>
+                                <input type="text" id="secondName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="thirdName" class="required-field">اسم الجد</label>
+                                <input type="text" id="thirdName" required>
+                            </div>
+                            <div>
+                                <label for="lastName" class="required-field">الاسم الأخير</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="educationLevel" class="required-field">المرحلة الدراسية</label>
+                                <select id="educationLevel" required>
+                                    <option value="">اختر المرحلة</option>
+                                    <option value="ابتدائي">ابتدائي</option>
+                                    <option value="متوسط">متوسط</option>
+                                    <option value="ثانوي">ثانوي</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="class" class="required-field">الصف</label>
+                                <select id="class" required>
+                                    <option value="">اختر الصف</option>
+                                    <option value="الصف الأول">الصف الأول</option>
+                                    <option value="الصف الثاني">الصف الثاني</option>
+                                    <option value="الصف الثالث">الصف الثالث</option>
+                                    <option value="الصف الرابع">الصف الرابع</option>
+                                    <option value="الصف الخامس">الصف الخامس</option>
+                                    <option value="الصف السادس">الصف السادس</option>
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3 style="color: #5f6f46; margin-bottom: 15px;">بيانات ولي الأمر</h3>
+                        <div class="form-row">
+                            <div>
+                                <label for="guardianFirstName" class="required-field">الاسم الأول</label>
+                                <input type="text" id="guardianFirstName" required>
+                            </div>
+                            <div>
+                                <label for="guardianSecondName" class="required-field">الاسم الثاني</label>
+                                <input type="text" id="guardianSecondName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="guardianLastName" class="required-field">الاسم الأخير</label>
+                                <input type="text" id="guardianLastName" required>
+                            </div>
+                            <div>
+                                <label for="guardianEmail" class="required-field">البريد الإلكتروني</label>
+                                <input type="email" id="guardianEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="guardianPassword" class="required-field">كلمة السر</label>
+                                <input type="password" id="guardianPassword" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إضافة الطالب</button>
+                        <button type="button" class="btn btn-cancel close-modal">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة إضافة كاشير جديد -->
+    <div class="modal" id="addCashierModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة كاشير جديد</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addCashierForm">
+                    <div class="form-group">
+                        <h3 style="color: #5f6f46; margin-bottom: 15px;">البيانات الأساسية</h3>
+                        <div class="form-row">
+                            <div>
+                                <label for="cashierFirstName" class="required-field">الاسم الأول</label>
+                                <input type="text" id="cashierFirstName" placeholder="أدخل الاسم الأول" required>
+                            </div>
+                            <div>
+                                <label for="cashierSecondName" class="required-field">الاسم الثاني</label>
+                                <input type="text" id="cashierSecondName" placeholder="أدخل الاسم الثاني" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="cashierLastName" class="required-field">الاسم الأخير</label>
+                                <input type="text" id="cashierLastName" placeholder="أدخل الاسم الأخير" required>
+                            </div>
+                            <div>
+                                <label for="cashierEmail" class="required-field">البريد الإلكتروني</label>
+                                <input type="email" id="cashierEmail" placeholder="أدخل البريد الإلكتروني" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="cashierPassword" class="required-field">كلمة السر</label>
+                                <input type="password" id="cashierPassword" placeholder="أدخل كلمة السر" required>
+                            </div>
+                            <div>
+                                <label for="cashierEducationLevel" class="required-field">المرحلة الدراسية</label>
+                                <select id="cashierEducationLevel" required>
+                                    <option value="">اختر المرحلة</option>
+                                    <option value="ابتدائي">ابتدائي</option>
+                                    <option value="متوسط">متوسط</option>
+                                    <option value="ثانوي">ثانوي</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="cashierGender" class="required-field">الجنس</label>
+                                <select id="cashierGender" required>
+                                    <option value="">اختر الجنس</option>
+                                    <option value="ذكر">ذكر</option>
+                                    <option value="أنثى">أنثى</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إضافة الكاشير</button>
+                        <button type="button" class="btn btn-cancel close-modal">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة إضافة مستخدم جديد -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة مستخدم جديد</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <h3 style="color: #5f6f46; margin-bottom: 15px;">البيانات الأساسية</h3>
+                        <div class="form-row">
+                            <div>
+                                <label for="userFirstName" class="required-field">الاسم الأول</label>
+                                <input type="text" id="userFirstName" placeholder="أدخل الاسم الأول" required>
+                            </div>
+                            <div>
+                                <label for="userSecondName" class="required-field">الاسم الثاني</label>
+                                <input type="text" id="userSecondName" placeholder="أدخل الاسم الثاني" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="userLastName" class="required-field">الاسم الأخير</label>
+                                <input type="text" id="userLastName" placeholder="أدخل الاسم الأخير" required>
+                            </div>
+                            <div>
+                                <label for="userPosition" class="required-field">المنصب</label>
+                                <input type="text" id="userPosition" placeholder="أدخل المنصب" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="userEmail" class="required-field">البريد الإلكتروني</label>
+                                <input type="email" id="userEmail" placeholder="أدخل البريد الإلكتروني" required>
+                            </div>
+                            <div>
+                                <label for="userPassword" class="required-field">كلمة السر</label>
+                                <input type="password" id="userPassword" placeholder="أدخل كلمة السر" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إضافة المستخدم</button>
+                        <button type="button" class="btn btn-cancel close-modal">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة النجاح -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-body success-modal">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 id="successTitle">تم إضافة مستخدم جديد بنجاح!</h2>
+                <p id="successMessage">يمكنك الآن استخدام حسابك للوصول إلى المنصة</p>
+                <button class="btn btn-primary" id="successOkBtn">موافق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- منطقة الإشعارات -->
+    <div id="notificationArea"></div>
+
+    <script>
+        // بيانات التطبيق المحسنة
+        const appData = {
+            users: [],
+            students: [],
+            guardians: [],
+            cashiers: [],
+            maxStudents: 5000,
+            maxGuardians: 2000,
+            maxCashiers: 30,
+            maxUsers: 100,
+            resetEmail: null,
+            currentUser: null,
+            selectedPlan: null
+        };
+
+        // تحميل البيانات من localStorage
+        function loadDataFromStorage() {
+            const savedData = localStorage.getItem('smartWalletData');
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    Object.assign(appData, parsedData);
+                } catch (e) {
+                    console.error('خطأ في تحميل البيانات:', e);
+                }
+            }
+        }
+
+        // حفظ البيانات إلى localStorage
+        function saveDataToStorage() {
+            try {
+                localStorage.setItem('smartWalletData', JSON.stringify({
+                    users: appData.users,
+                    students: appData.students,
+                    guardians: appData.guardians,
+                    cashiers: appData.cashiers
+                }));
+            } catch (e) {
+                console.error('خطأ في حفظ البيانات:', e);
+            }
+        }
+
+        // إضافة تأثير ريبلك للنقر
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+            
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+            
+            button.appendChild(circle);
+        }
+        
+        // التحقق من حالة تسجيل الدخول
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                appData.currentUser = JSON.parse(currentUser);
+                // التحقق مما إذا كان المستخدم قد اختار خطة بالفعل
+                const hasSelectedPlan = localStorage.getItem('hasSelectedPlan');
+                if (hasSelectedPlan) {
+                    showDashboard();
+                } else {
+                    showPlanSelection();
+                }
+            } else {
+                showLogin();
+            }
+        }
+        
+        // إظهار صفحة تسجيل الدخول
+        function showLogin() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            showLoginForm();
+        }
+        
+        // إظهار نموذج تسجيل الدخول
+        function showLoginForm() {
+            document.getElementById('loginFormContainer').style.display = 'block';
+            document.getElementById('registerContainer').style.display = 'none';
+            document.getElementById('resetPasswordContainer').style.display = 'none';
+            document.getElementById('planSelectionContainer').style.display = 'none';
+            document.getElementById('paymentContainer').style.display = 'none';
+        }
+        
+        // إظهار نموذج إنشاء حساب
+        function showRegisterForm() {
+            document.getElementById('loginFormContainer').style.display = 'none';
+            document.getElementById('registerContainer').style.display = 'block';
+            document.getElementById('resetPasswordContainer').style.display = 'none';
+            document.getElementById('planSelectionContainer').style.display = 'none';
+            document.getElementById('paymentContainer').style.display = 'none';
+        }
+        
+        // إظهار نموذج استعادة كلمة المرور
+        function showResetPasswordForm() {
+            document.getElementById('loginFormContainer').style.display = 'none';
+            document.getElementById('registerContainer').style.display = 'none';
+            document.getElementById('resetPasswordContainer').style.display = 'block';
+            document.getElementById('planSelectionContainer').style.display = 'none';
+            document.getElementById('paymentContainer').style.display = 'none';
+        }
+        
+        // إظهار صفحة اختيار الخطة
+        function showPlanSelection() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            
+            document.getElementById('loginFormContainer').style.display = 'none';
+            document.getElementById('registerContainer').style.display = 'none';
+            document.getElementById('resetPasswordContainer').style.display = 'none';
+            document.getElementById('planSelectionContainer').style.display = 'block';
+            document.getElementById('paymentContainer').style.display = 'none';
+            
+            // تحديث اسم المستخدم
+            if (appData.currentUser) {
+                const userName = appData.currentUser.name || appData.currentUser.firstName || 'مستخدم';
+                document.getElementById('currentUserPlan').textContent = `أهلاً بك ${userName}`;
+            }
+        }
+        
+        // إظهار صفحة الدفع
+        function showPaymentPage() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            
+            document.getElementById('loginFormContainer').style.display = 'none';
+            document.getElementById('registerContainer').style.display = 'none';
+            document.getElementById('resetPasswordContainer').style.display = 'none';
+            document.getElementById('planSelectionContainer').style.display = 'none';
+            document.getElementById('paymentContainer').style.display = 'block';
+            
+            // تحديث تفاصيل الخطة المختارة
+            if (appData.selectedPlan) {
+                let planName = '';
+                let planPrice = '';
+                
+                if (appData.selectedPlan === 'اقتصادية') {
+                    planName = 'الخطة الاقتصادية';
+                    planPrice = '250 ريال';
+                } else if (appData.selectedPlan === 'قياسية') {
+                    planName = 'الخطة القياسية';
+                    planPrice = '500 ريال';
+                } else if (appData.selectedPlan === 'غير محدودة') {
+                    planName = 'الخطة غير المحدودة';
+                    planPrice = '1000 ريال';
+                }
+                
+                document.getElementById('selectedPlanName').textContent = planName;
+                document.getElementById('selectedPlanPrice').textContent = planPrice;
+            }
+        }
+        
+        // إظهار لوحة التحكم
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            // تحديث اسم المستخدم في جميع الأقسام
+            if (appData.currentUser) {
+                const userName = appData.currentUser.name || appData.currentUser.firstName || 'مدير النظام';
+                document.querySelectorAll('[id^="currentUserName"]').forEach(element => {
+                    element.textContent = userName;
+                });
+            }
+            
+            updateStats();
+            updateStudentsTable();
+            updateStudentsManagementTable();
+            updateGuardiansTable();
+            updateCashiersTable();
+            updateUsersTable();
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            document.getElementById('studentCount').textContent = appData.students.length + ' طالب';
+            document.getElementById('guardianCount').textContent = appData.guardians.length + ' ولي أمر';
+            document.getElementById('cashierCount').textContent = appData.cashiers.length + ' كاشير';
+        }
+        
+        // تحديث جدول الطلاب في الرئيسية
+        function updateStudentsTable() {
+            const studentsTable = document.getElementById('studentsTable');
+            if (appData.students.length === 0) {
+                studentsTable.innerHTML = '<tr class="empty-table"><td colspan="6">لا توجد بيانات للعرض</td></tr>';
+                return;
+            }
+            
+            let tableHTML = '';
+            // عرض آخر 5 طلاب فقط
+            const lastStudents = appData.students.slice(-5);
+            lastStudents.forEach((student) => {
+                tableHTML += `
+                    <tr class="element-animation">
+                        <td>${student.firstName} ${student.secondName} ${student.thirdName} ${student.lastName}</td>
+                        <td>${student.educationLevel}</td>
+                        <td>${student.guardian.firstName} ${student.guardian.secondName} ${student.guardian.lastName}</td>
+                        <td>${student.class}</td>
+                        <td>${student.balance} ريال</td>
+                        <td>${student.guardian.email}</td>
+                    </tr>
+                `;
+            });
+            
+            studentsTable.innerHTML = tableHTML;
+        }
+        
+        // تحديث جدول إدارة الطلاب
+        function updateStudentsManagementTable() {
+            const studentsTable = document.getElementById('studentsManagementTable');
+            if (appData.students.length === 0) {
+                studentsTable.innerHTML = '<tr class="empty-table"><td colspan="7">لا توجد بيانات للعرض</td></tr>';
+                return;
+            }
+            
+            let tableHTML = '';
+            appData.students.forEach((student, index) => {
+                tableHTML += `
+                    <tr class="element-animation" style="animation-delay: ${index * 0.05}s">
+                        <td>${student.firstName} ${student.secondName} ${student.thirdName} ${student.lastName}</td>
+                        <td>${student.educationLevel}</td>
+                        <td>${student.class}</td>
+                        <td>${student.guardian.firstName} ${student.guardian.secondName} ${student.guardian.lastName}</td>
+                        <td>${student.guardian.email}</td>
+                        <td>${student.balance} ريال</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn delete-btn" data-index="${index}">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            studentsTable.innerHTML = tableHTML;
+            
+            // إضافة أحداث الحذف
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    deleteStudent(index);
+                });
+            });
+            
+            // إضافة أحداث البحث
+            const searchInput = document.getElementById('studentSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterTable(this.value, 'studentsManagementTable');
+                });
+            }
+        }
+        
+        // تحديث جدول أولياء الأمور
+        function updateGuardiansTable() {
+            const guardiansTable = document.getElementById('guardiansTable');
+            if (appData.guardians.length === 0) {
+                guardiansTable.innerHTML = '<tr class="empty-table"><td colspan="4">لا توجد بيانات للعرض</td></tr>';
+                return;
+            }
+            
+            let tableHTML = '';
+            appData.guardians.forEach((guardian, index) => {
+                // حساب إجمالي الرصيد للطلاب المرتبطين بهذا ولي الأمر
+                const totalBalance = appData.students
+                    .filter(student => student.guardian.id === guardian.id)
+                    .reduce((total, student) => total + student.balance, 0);
+                
+                tableHTML += `
+                    <tr class="element-animation" style="animation-delay: ${index * 0.05}s">
+                        <td>${guardian.firstName} ${guardian.secondName} ${guardian.lastName}</td>
+                        <td>${totalBalance} ريال</td>
+                        <td>${guardian.email}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn delete-btn" data-index="${index}">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            guardiansTable.innerHTML = tableHTML;
+            
+            // إضافة أحداث الحذف لأولياء الأمور
+            document.querySelectorAll('#guardiansTable .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    deleteGuardian(index);
+                });
+            });
+            
+            // إضافة أحداث البحث
+            const searchInput = document.getElementById('guardianSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterTable(this.value, 'guardiansTable');
+                });
+            }
+        }
+        
+        // تحديث جدول الكاشير
+        function updateCashiersTable() {
+            const cashiersTable = document.getElementById('cashiersTable');
+            if (appData.cashiers.length === 0) {
+                cashiersTable.innerHTML = '<tr class="empty-table"><td colspan="5">لا توجد بيانات للعرض</td></tr>';
+                return;
+            }
+            
+            let tableHTML = '';
+            appData.cashiers.forEach((cashier, index) => {
+                // تحديد نص الجنس بناءً على القيمة
+                const genderText = cashier.gender === 'ذكر' ? 'بني' : 'بنات';
+                
+                tableHTML += `
+                    <tr class="element-animation" style="animation-delay: ${index * 0.05}s">
+                        <td>${cashier.firstName} ${cashier.secondName} ${cashier.lastName}</td>
+                        <td>${cashier.email}</td>
+                        <td>${cashier.educationLevel}</td>
+                        <td>${genderText}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn delete-btn" data-index="${index}">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            cashiersTable.innerHTML = tableHTML;
+            
+            // إضافة أحداث الحذف للكاشير
+            document.querySelectorAll('#cashiersTable .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    deleteCashier(index);
+                });
+            });
+            
+            // إضافة أحداث البحث
+            const searchInput = document.getElementById('cashierSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterTable(this.value, 'cashiersTable');
+                });
+            }
+        }
+        
+        // تحديث جدول المستخدمين
+        function updateUsersTable() {
+            const usersTable = document.getElementById('usersTable');
+            if (appData.users.length === 0) {
+                usersTable.innerHTML = '<tr class="empty-table"><td colspan="4">لا توجد بيانات للعرض</td></tr>';
+                return;
+            }
+            
+            let tableHTML = '';
+            appData.users.forEach((user, index) => {
+                tableHTML += `
+                    <tr class="element-animation" style="animation-delay: ${index * 0.05}s">
+                        <td>${user.firstName} ${user.secondName} ${user.lastName}</td>
+                        <td>${user.position}</td>
+                        <td>${user.email}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn delete-btn" data-index="${index}">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            usersTable.innerHTML = tableHTML;
+            
+            // إضافة أحداث الحذف للمستخدمين
+            document.querySelectorAll('#usersTable .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    deleteUser(index);
+                });
+            });
+            
+            // إضافة أحداث البحث
+            const searchInput = document.getElementById('userSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterTable(this.value, 'usersTable');
+                });
+            }
+        }
+        
+        // تصفية الجداول حسب البحث
+        function filterTable(searchTerm, tableId) {
+            const rows = document.querySelectorAll(`#${tableId} tr`);
+            rows.forEach(row => {
+                if (row.classList.contains('empty-table')) return;
+                
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm.toLowerCase())) {
+                    row.style.display = '';
+                    row.style.animation = 'fadeIn 0.3s ease-out';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        // حذف طالب
+        function deleteStudent(index) {
+            if (confirm('هل أنت متأكد من حذف هذا الطالب؟')) {
+                appData.students.splice(index, 1);
+                updateStats();
+                updateStudentsTable();
+                updateStudentsManagementTable();
+                updateGuardiansTable();
+                saveDataToStorage();
+                showNotification('تم حذف الطالب بنجاح', 'success');
+            }
+        }
+        
+        // حذف ولي أمر
+        function deleteGuardian(index) {
+            // التحقق مما إذا كان ولي الأمر مرتبطاً بأي طالب
+            const guardian = appData.guardians[index];
+            const hasStudents = appData.students.some(student => student.guardian.id === guardian.id);
+            
+            if (hasStudents) {
+                showNotification('لا يمكن حذف ولي الأمر لأنه مرتبط بطلاب في النظام', 'error');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف ولي الأمر هذا؟')) {
+                appData.guardians.splice(index, 1);
+                updateStats();
+                updateGuardiansTable();
+                saveDataToStorage();
+                showNotification('تم حذف ولي الأمر بنجاح', 'success');
+            }
+        }
+        
+        // حذف كاشير
+        function deleteCashier(index) {
+            if (confirm('هل أنت متأكد من حذف هذا الكاشير؟')) {
+                appData.cashiers.splice(index, 1);
+                updateStats();
+                updateCashiersTable();
+                saveDataToStorage();
+                showNotification('تم حذف الكاشير بنجاح', 'success');
+            }
+        }
+        
+        // حذف مستخدم
+        function deleteUser(index) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+                appData.users.splice(index, 1);
+                updateUsersTable();
+                saveDataToStorage();
+                showNotification('تم حذف المستخدم بنجاح', 'success');
+            }
+        }
+        
+        // تسجيل مستخدم جديد
+        function registerUser(userData) {
+            if (appData.users.length >= appData.maxUsers) {
+                showNotification('لا يمكن إضافة المزيد من المستخدمين. الحد الأقصى هو ' + appData.maxUsers + ' مستخدم', 'error');
+                return false;
+            }
+            
+            // التحقق من عدم وجود بريد إلكتروني مكرر
+            const emailExists = appData.users.some(user => user.email === userData.email);
+            if (emailExists) {
+                showNotification('البريد الإلكتروني مسجل بالفعل في النظام', 'error');
+                return false;
+            }
+            
+            // تقسيم الاسم الكامل إلى أجزاء
+            const nameParts = userData.fullName.trim().split(' ');
+            let firstName = nameParts[0] || '';
+            let secondName = nameParts[1] || '';
+            let lastName = nameParts.slice(2).join(' ') || '';
+            
+            if (nameParts.length === 2) {
+                lastName = nameParts[1];
+                secondName = '';
+            }
+            
+            const user = {
+                id: Date.now(),
+                firstName: firstName,
+                secondName: secondName,
+                lastName: lastName,
+                email: userData.email,
+                password: userData.password,
+                position: 'مستخدم جديد',
+                createdAt: new Date().toISOString()
+            };
+            
+            appData.users.push(user);
+            saveDataToStorage();
+            return true;
+        }
+        
+        // تسجيل دخول مستخدم
+        function loginUser(email, password) {
+            // البحث عن المستخدم في جميع المجموعات
+            let user = appData.users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                user = appData.guardians.find(g => g.email === email && g.password === password);
+            }
+            
+            if (!user) {
+                user = appData.cashiers.find(c => c.email === email && c.password === password);
+            }
+            
+            if (user) {
+                appData.currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                return true;
+            }
+            
+            return false;
+        }
+        
+        // تسجيل دخول مستخدم جديد عبر Google
+        function loginUserWithGoogle(googleUser) {
+            const profile = googleUser.getBasicProfile();
+            const email = profile.getEmail();
+            const name = profile.getName();
+            
+            // البحث عن المستخدم في جميع المجموعات
+            let user = appData.users.find(u => u.email === email);
+            
+            if (!user) {
+                user = appData.guardians.find(g => g.email === email);
+            }
+            
+            if (!user) {
+                user = appData.cashiers.find(c => c.email === email);
+            }
+            
+            if (!user) {
+                // إنشاء مستخدم جديد إذا لم يكن موجوداً
+                const nameParts = name.trim().split(' ');
+                let firstName = nameParts[0] || '';
+                let secondName = nameParts[1] || '';
+                let lastName = nameParts.slice(2).join(' ') || '';
+                
+                if (nameParts.length === 2) {
+                    lastName = nameParts[1];
+                    secondName = '';
+                }
+                
+                user = {
+                    id: Date.now(),
+                    firstName: firstName,
+                    secondName: secondName,
+                    lastName: lastName,
+                    email: email,
+                    password: 'google_auth_' + Date.now(),
+                    position: 'مستخدم Google',
+                    role: 'user',
+                    googleUser: true,
+                    createdAt: new Date().toISOString()
+                };
+                
+                appData.users.push(user);
+                saveDataToStorage();
+            }
+            
+            appData.currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            return true;
+        }
+        
+        // إضافة طالب جديد
+        function addStudent(studentData) {
+            if (appData.students.length >= appData.maxStudents) {
+                showNotification('لا يمكن إضافة المزيد من الطلاب. الحد الأقصى هو ' + appData.maxStudents + ' طالب', 'error');
+                return false;
+            }
+            
+            if (appData.guardians.length >= appData.maxGuardians) {
+                showNotification('لا يمكن إضافة المزيد من أولياء الأمور. الحد الأقصى هو ' + appData.maxGuardians + ' ولي أمر', 'error');
+                return false;
+            }
+            
+            // التحقق من عدم وجود بريد إلكتروني مكرر
+            const emailExists = appData.guardians.some(guardian => guardian.email === studentData.guardianEmail);
+            if (emailExists) {
+                showNotification('البريد الإلكتروني مسجل بالفعل في النظام', 'error');
+                return false;
+            }
+            
+            const guardian = {
+                id: Date.now(),
+                firstName: studentData.guardianFirstName,
+                secondName: studentData.guardianSecondName,
+                lastName: studentData.guardianLastName,
+                email: studentData.guardianEmail,
+                password: studentData.guardianPassword,
+                role: 'guardian'
+            };
+            
+            appData.guardians.push(guardian);
+            
+            const student = {
+                id: Date.now() + 1,
+                firstName: studentData.firstName,
+                secondName: studentData.secondName,
+                thirdName: studentData.thirdName,
+                lastName: studentData.lastName,
+                educationLevel: studentData.educationLevel,
+                class: studentData.class,
+                balance: 0,
+                guardian: guardian,
+                createdAt: new Date().toISOString()
+            };
+            
+            appData.students.push(student);
+            
+            updateStats();
+            updateStudentsTable();
+            updateStudentsManagementTable();
+            updateGuardiansTable();
+            saveDataToStorage();
+            return true;
+        }
+        
+        // إضافة كاشير جديد
+        function addCashier(cashierData) {
+            if (appData.cashiers.length >= appData.maxCashiers) {
+                showNotification('لا يمكن إضافة المزيد من الكاشير. الحد الأقصى هو ' + appData.maxCashiers + ' كاشير', 'error');
+                return false;
+            }
+            
+            // التحقق من عدم وجود بريد إلكتروني مكرر
+            const emailExists = appData.cashiers.some(cashier => cashier.email === cashierData.email) ||
+                               appData.users.some(user => user.email === cashierData.email) ||
+                               appData.guardians.some(guardian => guardian.email === cashierData.email);
+            
+            if (emailExists) {
+                showNotification('البريد الإلكتروني مسجل بالفعل في النظام', 'error');
+                return false;
+            }
+            
+            const cashier = {
+                id: Date.now(),
+                firstName: cashierData.firstName,
+                secondName: cashierData.secondName,
+                lastName: cashierData.lastName,
+                email: cashierData.email,
+                password: cashierData.password,
+                educationLevel: cashierData.educationLevel,
+                gender: cashierData.gender,
+                role: 'cashier'
+            };
+            
+            appData.cashiers.push(cashier);
+            
+            updateStats();
+            updateCashiersTable();
+            saveDataToStorage();
+            return true;
+        }
+        
+        // إضافة مستخدم جديد من لوحة التحكم
+        function addUserFromDashboard(userData) {
+            if (appData.users.length >= appData.maxUsers) {
+                showNotification('لا يمكن إضافة المزيد من المستخدمين. الحد الأقصى هو ' + appData.maxUsers + ' مستخدم', 'error');
+                return false;
+            }
+            
+            // التحقق من عدم وجود بريد إلكتروني مكرر
+            const emailExists = appData.users.some(user => user.email === userData.email) ||
+                               appData.cashiers.some(cashier => cashier.email === userData.email) ||
+                               appData.guardians.some(guardian => guardian.email === userData.email);
+            
+            if (emailExists) {
+                showNotification('البريد الإلكتروني مسجل بالفعل في النظام', 'error');
+                return false;
+            }
+            
+            const user = {
+                id: Date.now(),
+                firstName: userData.firstName,
+                secondName: userData.secondName,
+                lastName: userData.lastName,
+                position: userData.position,
+                email: userData.email,
+                password: userData.password,
+                role: 'user'
+            };
+            
+            appData.users.push(user);
+            
+            updateUsersTable();
+            saveDataToStorage();
+            return true;
+        }
+        
+        // تغيير الخطوة في نموذج تغيير كلمة المرور
+        function changeStep(currentStep, nextStep) {
+            // إخفاء جميع الخطوات
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // إظهار الخطوة المطلوبة
+            document.getElementById(`step${nextStep}`).classList.add('active');
+            
+            // تحديث مؤشر الخطوات
+            document.querySelectorAll('.step-item').forEach(item => {
+                item.classList.remove('active');
+                if (parseInt(item.dataset.step) <= nextStep) {
+                    item.classList.add('active');
+                }
+            });
+        }
+        
+        // تبديل الأقسام
+        function switchSection(sectionId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            const newSection = document.getElementById(sectionId);
+            newSection.classList.add('active');
+            
+            // تحديث القائمة الجانبية
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelector(`.menu-link[data-section="${sectionId.split('-')[0]}"]`).classList.add('active');
+            
+            // تحريك شريط التمرير للأعلى
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+        
+        // إظهار إشعار
+        function showNotification(message, type = 'success') {
+            const notificationArea = document.getElementById('notificationArea');
+            const notificationId = 'notification-' + Date.now();
+            
+            const notification = document.createElement('div');
+            notification.id = notificationId;
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="close-notification">&times;</button>
+            `;
+            
+            notificationArea.appendChild(notification);
+            
+            // إظهار الإشعار
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            // إغلاق الإشعار عند النقر على الزر
+            notification.querySelector('.close-notification').addEventListener('click', () => {
+                closeNotification(notificationId);
+            });
+            
+            // إغلاق الإشعار تلقائياً بعد 5 ثوانٍ
+            setTimeout(() => {
+                closeNotification(notificationId);
+            }, 5000);
+        }
+        
+        // إغلاق الإشعار
+        function closeNotification(notificationId) {
+            const notification = document.getElementById(notificationId);
+            if (notification) {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }
+        }
+        
+        // محاكاة تسجيل الدخول عبر Google (بدون مكتبة Google)
+        function simulateGoogleSignIn() {
+            const googleBtn = document.getElementById('googleLoginBtn');
+            const originalContent = googleBtn.innerHTML;
+            googleBtn.innerHTML = '<span>جاري تسجيل الدخول...</span>';
+            googleBtn.disabled = true;
+            
+            // محاكاة بيانات Google
+            setTimeout(() => {
+                const mockGoogleUser = {
+                    getBasicProfile: function() {
+                        return {
+                            getEmail: function() {
+                                return 'user@gmail.com';
+                            },
+                            getName: function() {
+                                return 'مستخدم Google';
+                            },
+                            getGivenName: function() {
+                                return 'مستخدم';
+                            },
+                            getFamilyName: function() {
+                                return 'Google';
+                            }
+                        };
+                    }
+                };
+                
+                if (loginUserWithGoogle(mockGoogleUser)) {
+                    showNotification('تم تسجيل الدخول بنجاح باستخدام Google!', 'success');
+                    setTimeout(() => {
+                        showPlanSelection();
+                    }, 1000);
+                } else {
+                    showNotification('حدث خطأ أثناء تسجيل الدخول', 'error');
+                    googleBtn.innerHTML = originalContent;
+                    googleBtn.disabled = false;
+                }
+            }, 1500);
+        }
+        
+        // معالجة اختيار الخطة
+        function handlePlanSelection(planType) {
+            appData.selectedPlan = planType;
+            showPaymentPage();
+        }
+        
+        // معالجة عملية الدفع
+        function handlePayment() {
+            const cardName = document.getElementById('cardName').value.trim();
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const expiryDate = document.getElementById('expiryDate').value.trim();
+            const cvv = document.getElementById('cvv').value.trim();
+            
+            // التحقق من صحة البيانات
+            if (!cardName || !cardNumber || !expiryDate || !cvv) {
+                showNotification('يرجى ملء جميع حقول الدفع', 'error');
+                return;
+            }
+            
+            // التحقق من صحة رقم البطاقة (مجرد تحقق بسيط)
+            if (cardNumber.replace(/\s/g, '').length < 16) {
+                showNotification('رقم البطاقة غير صحيح', 'error');
+                return;
+            }
+            
+            // التحقق من صحة تاريخ الانتهاء
+            if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                showNotification('تاريخ الانتهاء غير صحيح. استخدم الصيغة MM/YY', 'error');
+                return;
+            }
+            
+            // التحقق من صحة CVV
+            if (cvv.length !== 3 || !/^\d{3}$/.test(cvv)) {
+                showNotification('رمز الحماية (CVV) غير صحيح', 'error');
+                return;
+            }
+            
+            // محاكاة عملية الدفع
+            const paymentBtn = document.getElementById('completePaymentBtn');
+            const originalText = paymentBtn.textContent;
+            paymentBtn.innerHTML = 'جاري معالجة الدفع... <span class="loading"></span>';
+            paymentBtn.disabled = true;
+            
+            setTimeout(() => {
+                // حفظ حالة اختيار الخطة
+                localStorage.setItem('hasSelectedPlan', 'true');
+                localStorage.setItem('selectedPlan', appData.selectedPlan);
+                
+                showNotification(`تم تفعيل ${appData.selectedPlan === 'اقتصادية' ? 'الخطة الاقتصادية' : appData.selectedPlan === 'قياسية' ? 'الخطة القياسية' : 'الخطة غير المحدودة'} بنجاح!`, 'success');
+                showDashboard();
+                
+                paymentBtn.innerHTML = originalText;
+                paymentBtn.disabled = false;
+            }, 2000);
+        }
+        
+        // إعداد التطبيق
+        function init() {
+            loadDataFromStorage();
+            checkLoginStatus();
+            
+            // إضافة تأثير fadeOut للرسوم المتحركة
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateX(0); }
+                    to { opacity: 0; transform: translateX(20px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // إضافة تأثيرات ريبلك للأزرار
+            const buttons = document.querySelectorAll('.login-btn, .register-btn, .next-btn, .reset-btn, .btn-primary, .action-btn, .action-card, .google-login-btn, .btn-cancel, .select-plan-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+            
+            // إعداد أحداث تسجيل الدخول
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                
+                if (!email || !password) {
+                    showNotification('يرجى ملء جميع الحقول', 'error');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showNotification('كلمة السر يجب أن تكون 6 أحرف على الأقل', 'error');
+                    return;
+                }
+                
+                const loginButton = document.querySelector('.login-btn');
+                const originalText = loginButton.textContent;
+                loginButton.innerHTML = 'جاري التسجيل... <span class="loading"></span>';
+                loginButton.disabled = true;
+                
+                setTimeout(function() {
+                    if (loginUser(email, password)) {
+                        showPlanSelection();
+                        showNotification('تم تسجيل الدخول بنجاح!', 'success');
+                    } else {
+                        showNotification('البريد الإلكتروني أو كلمة السر غير صحيحة', 'error');
+                    }
+                    loginButton.innerHTML = originalText;
+                    loginButton.disabled = false;
+                }, 1500);
+            });
+            
+            // إعداد أحداث إنشاء حساب جديد
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('registerEmail').value.trim();
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (!fullName || !email || !password || !confirmPassword) {
+                    showNotification('يرجى ملء جميع الحقول', 'error');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showNotification('كلمة السر يجب أن تكون 6 أحرف على الأقل', 'error');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showNotification('كلمات المرور غير متطابقة', 'error');
+                    return;
+                }
+                
+                const registerButton = document.querySelector('.register-btn');
+                const originalText = registerButton.textContent;
+                registerButton.innerHTML = 'جاري إنشاء الحساب... <span class="loading"></span>';
+                registerButton.disabled = true;
+                
+                setTimeout(function() {
+                    if (registerUser({ fullName, email, password })) {
+                        document.getElementById('registerForm').reset();
+                        showLoginForm();
+                        showNotification('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول', 'success');
+                    }
+                    registerButton.innerHTML = originalText;
+                    registerButton.disabled = false;
+                }, 1500);
+            });
+            
+            // التحويل بين نماذج تسجيل الدخول وإنشاء حساب
+            document.getElementById('switchToRegister').addEventListener('click', function() {
+                showRegisterForm();
+            });
+            
+            document.getElementById('switchToLogin').addEventListener('click', function() {
+                showLoginForm();
+            });
+            
+            // نسيت كلمة السر - فتح النموذج
+            document.getElementById('forgotPasswordLink').addEventListener('click', function() {
+                showResetPasswordForm();
+                document.getElementById('emailForm').reset();
+                changeStep(1, 1);
+            });
+            
+            // إلغاء تغيير كلمة المرور
+            document.getElementById('cancelResetPassword').addEventListener('click', function() {
+                showLoginForm();
+            });
+            
+            // الخطوة 1: إدخال البريد الإلكتروني
+            document.getElementById('emailForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('resetEmail').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!emailRegex.test(email)) {
+                    showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                // التحقق من وجود البريد الإلكتروني في النظام
+                const emailExists = appData.users.some(user => user.email === email) ||
+                                   appData.guardians.some(guardian => guardian.email === email) ||
+                                   appData.cashiers.some(cashier => cashier.email === email);
+                
+                if (!emailExists) {
+                    showNotification('البريد الإلكتروني غير مسجل في النظام', 'error');
+                    return;
+                }
+                
+                appData.resetEmail = email;
+                changeStep(1, 2);
+            });
+            
+            // الخطوة 2: تغيير كلمة المرور
+            document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+                
+                if (newPassword !== confirmNewPassword) {
+                    showNotification('كلمات المرور غير متطابقة. يرجى التأكد من تطابق كلمة المرور وتأكيدها.', 'error');
+                    return;
+                }
+                
+                if (newPassword.length < 6) {
+                    showNotification('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                    return;
+                }
+                
+                // تحديث كلمة المرور في جميع المجموعات
+                let updated = false;
+                
+                // تحديث في المستخدمين
+                appData.users.forEach(user => {
+                    if (user.email === appData.resetEmail) {
+                        user.password = newPassword;
+                        updated = true;
+                    }
+                });
+                
+                // تحديث في أولياء الأمور
+                appData.guardians.forEach(guardian => {
+                    if (guardian.email === appData.resetEmail) {
+                        guardian.password = newPassword;
+                        updated = true;
+                    }
+                });
+                
+                // تحديث في الكاشير
+                appData.cashiers.forEach(cashier => {
+                    if (cashier.email === appData.resetEmail) {
+                        cashier.password = newPassword;
+                        updated = true;
+                    }
+                });
+                
+                if (updated) {
+                    saveDataToStorage();
+                    showNotification('تم تغيير كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.', 'success');
+                    showLoginForm();
+                } else {
+                    showNotification('حدث خطأ أثناء تحديث كلمة المرور', 'error');
+                }
+            });
+            
+            // زر الرجوع للخطوات السابقة
+            document.querySelectorAll('.back-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    const step = parseInt(this.dataset.step);
+                    changeStep(step + 1, step);
+                });
+            });
+            
+            // إعداد أحداث القائمة الجانبية
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    switchSection(`${section}-section`);
+                });
+            });
+            
+            // إعداد أحداث لوحة التحكم
+            document.getElementById('addStudentAction').addEventListener('click', function() {
+                document.getElementById('addStudentModal').style.display = 'flex';
+            });
+            
+            document.getElementById('addCashierAction').addEventListener('click', function() {
+                document.getElementById('addCashierModal').style.display = 'flex';
+            });
+            
+            document.getElementById('addStudentFromStudentsBtn').addEventListener('click', function() {
+                document.getElementById('addStudentModal').style.display = 'flex';
+            });
+            
+            document.getElementById('addCashierFromCashiersBtn').addEventListener('click', function() {
+                document.getElementById('addCashierModal').style.display = 'flex';
+            });
+            
+            // زر إضافة مستخدم جديد
+            document.getElementById('addUserBtn').addEventListener('click', function() {
+                document.getElementById('addUserModal').style.display = 'flex';
+            });
+            
+            document.getElementById('addStudentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    firstName: document.getElementById('firstName').value,
+                    secondName: document.getElementById('secondName').value,
+                    thirdName: document.getElementById('thirdName').value,
+                    lastName: document.getElementById('lastName').value,
+                    educationLevel: document.getElementById('educationLevel').value,
+                    class: document.getElementById('class').value,
+                    guardianFirstName: document.getElementById('guardianFirstName').value,
+                    guardianSecondName: document.getElementById('guardianSecondName').value,
+                    guardianLastName: document.getElementById('guardianLastName').value,
+                    guardianEmail: document.getElementById('guardianEmail').value,
+                    guardianPassword: document.getElementById('guardianPassword').value
+                };
+                
+                if (!formData.firstName || !formData.secondName || !formData.thirdName || !formData.lastName || 
+                    !formData.educationLevel || !formData.class || !formData.guardianFirstName || 
+                    !formData.guardianSecondName || !formData.guardianLastName || !formData.guardianEmail || 
+                    !formData.guardianPassword) {
+                    showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.guardianEmail)) {
+                    showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                if (addStudent(formData)) {
+                    document.getElementById('addStudentModal').style.display = 'none';
+                    document.getElementById('successTitle').textContent = 'تم إضافة طالب جديد بنجاح!';
+                    document.getElementById('successMessage').textContent = 'تمت إضافة الطالب وولي الأمر إلى النظام بنجاح';
+                    document.getElementById('successModal').style.display = 'flex';
+                    document.getElementById('addStudentForm').reset();
+                    document.getElementById('class').innerHTML = '<option value="">اختر الصف</option>';
+                    showNotification('تم إضافة الطالب بنجاح!', 'success');
+                }
+            });
+            
+            document.getElementById('addCashierForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    firstName: document.getElementById('cashierFirstName').value,
+                    secondName: document.getElementById('cashierSecondName').value,
+                    lastName: document.getElementById('cashierLastName').value,
+                    email: document.getElementById('cashierEmail').value,
+                    password: document.getElementById('cashierPassword').value,
+                    educationLevel: document.getElementById('cashierEducationLevel').value,
+                    gender: document.getElementById('cashierGender').value
+                };
+                
+                if (!formData.firstName || !formData.secondName || !formData.lastName || 
+                    !formData.email || !formData.password || !formData.educationLevel || !formData.gender) {
+                    showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                if (formData.password.length < 6) {
+                    showNotification('كلمة السر يجب أن تكون 6 أحرف على الأقل', 'error');
+                    return;
+                }
+                
+                if (addCashier(formData)) {
+                    document.getElementById('addCashierModal').style.display = 'none';
+                    document.getElementById('successTitle').textContent = 'تم إضافة كاشير جديد بنجاح!';
+                    document.getElementById('successMessage').textContent = 'تمت إضافة الكاشير إلى النظام بنجاح';
+                    document.getElementById('successModal').style.display = 'flex';
+                    document.getElementById('addCashierForm').reset();
+                    showNotification('تم إضافة كاشير جديد بنجاح!', 'success');
+                }
+            });
+            
+            document.getElementById('addUserForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    firstName: document.getElementById('userFirstName').value,
+                    secondName: document.getElementById('userSecondName').value,
+                    lastName: document.getElementById('userLastName').value,
+                    position: document.getElementById('userPosition').value,
+                    email: document.getElementById('userEmail').value,
+                    password: document.getElementById('userPassword').value
+                };
+                
+                if (!formData.firstName || !formData.secondName || !formData.lastName || 
+                    !formData.position || !formData.email || !formData.password) {
+                    showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                if (formData.password.length < 6) {
+                    showNotification('كلمة السر يجب أن تكون 6 أحرف على الأقل', 'error');
+                    return;
+                }
+                
+                if (addUserFromDashboard(formData)) {
+                    document.getElementById('addUserModal').style.display = 'none';
+                    document.getElementById('successTitle').textContent = 'تم إضافة مستخدم جديد بنجاح!';
+                    document.getElementById('successMessage').textContent = 'تمت إضافة المستخدم إلى النظام بنجاح';
+                    document.getElementById('successModal').style.display = 'flex';
+                    document.getElementById('addUserForm').reset();
+                    showNotification('تم إضافة مستخدم جديد بنجاح!', 'success');
+                }
+            });
+            
+            document.getElementById('successOkBtn').addEventListener('click', function() {
+                document.getElementById('successModal').style.display = 'none';
+            });
+            
+            // زر تسجيل الخروج
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('hasSelectedPlan');
+                    localStorage.removeItem('selectedPlan');
+                    appData.currentUser = null;
+                    appData.selectedPlan = null;
+                    showLogin();
+                    showNotification('تم تسجيل الخروج بنجاح', 'success');
+                }
+            });
+            
+            // زر الدعم الفني (بدون إشعار)
+            document.getElementById('technicalSupportDashboardLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open('https://wa.me/966544957118', '_blank');
+            });
+            
+            // إعداد المراحل الدراسية
+            document.getElementById('educationLevel').addEventListener('change', function() {
+                const level = this.value;
+                const classSelect = document.getElementById('class');
+                classSelect.innerHTML = '<option value="">اختر الصف</option>';
+                
+                if (level === 'ابتدائي') {
+                    for (let i = 1; i <= 6; i++) {
+                        classSelect.innerHTML += `<option value="الصف ${i}">الصف ${i}</option>`;
+                    }
+                } else if (level === 'متوسط' || level === 'ثانوي') {
+                    for (let i = 1; i <= 3; i++) {
+                        classSelect.innerHTML += `<option value="الصف ${i}">الصف ${i}</option>`;
+                    }
+                }
+            });
+            
+            // إغلاق النوافذ المنبثقة
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                });
+            });
+            
+            // إضافة تأثيرات للمودال عند النقر خارجها
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            // زر تسجيل الدخول عبر Google
+            document.getElementById('googleLoginBtn').addEventListener('click', function() {
+                simulateGoogleSignIn();
+            });
+            
+            // أحداث اختيار الخطة
+            document.querySelectorAll('.select-plan-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const planType = this.getAttribute('data-plan');
+                    handlePlanSelection(planType);
+                });
+            });
+            
+            // زر الرجوع من صفحة الدفع لصفحة اختيار الخطة
+            document.getElementById('backToPlansBtn').addEventListener('click', function() {
+                showPlanSelection();
+            });
+            
+            // زر إتمام عملية الدفع
+            document.getElementById('completePaymentBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                handlePayment();
+            });
+            
+            // تنسيق رقم البطاقة تلقائياً
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+                if (value.length > 16) value = value.substring(0, 16);
+                
+                let formattedValue = '';
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) formattedValue += ' ';
+                    formattedValue += value[i];
+                }
+                
+                e.target.value = formattedValue;
+            });
+            
+            // تنسيق تاريخ الانتهاء تلقائياً
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^0-9]/g, '');
+                if (value.length > 4) value = value.substring(0, 4);
+                
+                if (value.length >= 2) {
+                    e.target.value = value.substring(0, 2) + '/' + value.substring(2);
+                } else {
+                    e.target.value = value;
+                }
+            });
+            
+            // إضافة بيانات تجريبية إذا لم تكن هناك بيانات
+            if (appData.users.length === 0) {
+                // إضافة مستخدم مسؤول افتراضي
+                appData.users.push({
+                    id: 1,
+                    firstName: 'مدير',
+                    secondName: 'النظام',
+                    lastName: '',
+                    email: 'admin@smartwallet.com',
+                    password: '123456',
+                    position: 'مدير النظام',
+                    role: 'admin',
+                    createdAt: new Date().toISOString()
+                });
+                
+                saveDataToStorage();
+            }
+        }
+        
+        // تشغيل التطبيق
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+    
+</body>
+</html>
